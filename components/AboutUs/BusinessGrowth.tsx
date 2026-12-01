@@ -410,9 +410,9 @@ export default function BusinessGrowth() {
                   </span>
                 </Link>
 
-                <span className="text-[11px] font-medium text-[#8C9CAD]">
+                {/* <span className="text-[11px] font-medium text-[#8C9CAD]">
                   Start → Operate → Grow
-                </span>
+                </span> */}
               </div>
             </motion.div>
 
@@ -861,7 +861,7 @@ export default function BusinessGrowth() {
             BOTTOM STATEMENT
         ===================================================== */}
 
-        <motion.div
+        {/* <motion.div
           initial={{
             opacity: 0,
             y: 18,
@@ -951,7 +951,7 @@ export default function BusinessGrowth() {
           <span className="pl-11 text-[8px] font-bold uppercase tracking-[0.17em] text-[#93A4B7] sm:pl-0">
             Start → Operate → Grow
           </span>
-        </motion.div>
+        </motion.div> */}
       </div>
     </section>
   );

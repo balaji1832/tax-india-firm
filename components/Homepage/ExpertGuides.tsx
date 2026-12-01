@@ -1713,7 +1713,7 @@ export default function ExpertGuides() {
           "
         >
           <div>
-            <p
+            {/* <p
               className="
                 text-[12.5px]
                 font-semibold
@@ -1725,9 +1725,9 @@ export default function ExpertGuides() {
             >
               Practical knowledge for
               smarter business decisions.
-            </p>
+            </p> */}
 
-            <p
+            {/* <p
               className="
                 mt-1
 
@@ -1742,11 +1742,11 @@ export default function ExpertGuides() {
               Explore our complete
               collection of tax and
               compliance resources.
-            </p>
+            </p> */}
           </div>
 
           <Link
-            href="/blogs"
+            href="#"
             className="
               group/all
               relative

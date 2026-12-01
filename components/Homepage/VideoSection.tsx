@@ -444,11 +444,11 @@ export default function VideoSection({
             >
               <div>
                 <p className="font-heading text-[13px] font-semibold text-[#173A56] sm:text-[14px]">
-                  Your business journey, simplified
+                 
                 </p>
 
                 <p className="mt-1 font-body text-[10.5px] text-[#748898] sm:text-[11px]">
-                  Registration • Taxation • Compliance • Legal
+                 
                 </p>
               </div>
 
@@ -469,7 +469,7 @@ export default function VideoSection({
                 "
               >
                 <ShieldIcon className="h-[13px] w-[13px] text-[#0B72C5]" />
-                Professional support
+                About Tax India Firm
               </div>
             </div>
           </div>

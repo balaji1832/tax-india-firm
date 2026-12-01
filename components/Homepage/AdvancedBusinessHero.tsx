@@ -1039,12 +1039,12 @@ export default function BusinessHero() {
             <PremiumHeroBackdrop />
 
             <div className="relative z-10 flex flex-col items-start justify-center px-6 pb-8 pt-10 min-[420px]:px-8 sm:min-h-[420px] sm:w-[62%] sm:px-9 sm:py-11 lg:w-[59%] lg:px-14 xl:px-16">
-              <motion.p
+              {/* <motion.p
                 variants={badgeReveal}
                 className="font-body text-[10px] font-bold uppercase tracking-[0.18em] !text-[#142B4B] sm:text-[11px]"
               >
                 Business &amp; Tax Services in Chennai
-              </motion.p>
+              </motion.p> */}
 
               <motion.h1
                 variants={headlineReveal}
@@ -1057,7 +1057,7 @@ export default function BusinessHero() {
                 variants={copyReveal}
                 className="mt-5 max-w-[530px] font-body text-[15px] leading-7 !text-[#4D5B6C] sm:text-[16px] lg:text-[18px] lg:leading-8"
               >
-                Expert help with company registration, GST, income tax and trademark registration.
+                Expert help at every stage of your business 
               </motion.p>
 
               <motion.div variants={copyReveal} className="mt-7">

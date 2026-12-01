@@ -598,7 +598,7 @@ export default function FinalCtaBanner() {
                 "var(--font-body, ui-sans-serif, system-ui, sans-serif)",
             }}
           >
-            Speak directly with our expert for Business Setup, licensing, tax filing, compliance and legal work, our team handles everything end to end support.
+            Speak directly with our expert , Our Team Handles Everything End to End Support
           </motion.p>
 
           {/* =================================================
@@ -751,7 +751,7 @@ export default function FinalCtaBanner() {
 
           {/* bottom mini text */}
 
-          <motion.p
+          {/* <motion.p
             variants={fadeUp}
             className="
               mt-5
@@ -765,7 +765,7 @@ export default function FinalCtaBanner() {
             "
           >
             Monday to Saturday · 10:00 AM – 9:00 PM · Chennai
-          </motion.p>
+          </motion.p> */}
         </div>
       </motion.div>
     </section>

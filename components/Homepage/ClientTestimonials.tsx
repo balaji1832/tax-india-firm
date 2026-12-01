@@ -456,10 +456,7 @@ export default function ClientTestimonials() {
               sm:text-[13px]
             "
           >
-            Real Google reviews from
-            businesses we&apos;ve helped
-            register, file and stay
-            compliant across Tamil Nadu.
+            Real Google reviews from Our Clients
           </motion.p>
         </div>
 

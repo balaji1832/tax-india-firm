@@ -206,10 +206,10 @@ export default function ServicesSection() {
           <p className="mx-auto mt-5 max-w-[700px] text-[14px] leading-7 text-[#647991] sm:text-[16px]">
             One place for every business essential.
           </p>
-          <Link href="/contact-us" className="group mt-5 inline-flex items-center gap-2 text-[13px] font-semibold text-[#0B2A4C] hover:text-[#1766D6]">
+          {/* <Link href="/contact-us" className="group mt-5 inline-flex items-center gap-2 text-[13px] font-semibold text-[#0B2A4C] hover:text-[#1766D6]">
             Need help choosing?
             <ArrowUpRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </Link>
+          </Link> */}
         </motion.div>
 
         <div className="mt-12 hidden h-[420px] overflow-hidden rounded-[30px] border border-[#D9E4F0] shadow-[0_30px_80px_-50px_rgba(17,58,105,.32)] lg:flex">

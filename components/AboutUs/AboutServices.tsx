@@ -322,7 +322,7 @@ export default function AboutServices() {
             BOTTOM CTA
         ===================================================== */}
 
-        <motion.div
+        {/* <motion.div
           initial={{
             opacity: 0,
             y: 22,
@@ -454,7 +454,7 @@ export default function AboutServices() {
               →
             </span>
           </Link>
-        </motion.div>
+        </motion.div> */}
       </div>
     </section>
   );

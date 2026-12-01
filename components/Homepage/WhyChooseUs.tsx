@@ -800,26 +800,7 @@ function PremiumCenterVisual() {
           />
         </motion.div>
 
-        <p
-          className="
-            relative
-            z-10
-            mt-3
-            text-center
-            text-[8px]
-            font-semibold
-            uppercase
-            leading-[1.4]
-            tracking-[0.16em]
-            text-[#7D8CA1]
-
-            sm:mt-4
-            sm:text-[10px]
-            sm:tracking-[0.2em] p-2
-          "
-        >
-          Why Tax India Firm
-        </p>
+        
 
         <p
           className="

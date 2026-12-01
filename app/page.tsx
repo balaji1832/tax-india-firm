@@ -24,10 +24,11 @@ export default function Home() {
       <VideoSection />
 
       <ServicesSection />
+      <StartupPackages />
 
       <WhyTaxIndiaFirm />
 
-      <StartupPackages />
+      
 
       <WhyChooseUs />
 

@@ -438,7 +438,7 @@ export default function ContactEnquiries() {
             BOTTOM TEXT
         ===================================================== */}
 
-        <motion.div
+        {/* <motion.div
           initial={{
             opacity: 0,
             y: 14,
@@ -498,7 +498,7 @@ export default function ContactEnquiries() {
             We&apos;ll get back to you regarding your enquiry. Have a
             requirement? WhatsApp us today.
           </p>
-        </motion.div>
+        </motion.div> */}
       </div>
     </section>
   );
