@@ -84,10 +84,7 @@ export default function ContactHero() {
                 xl:!text-[56px]
               "
             >
-              Contact us for a
-              <span className="block !text-[#246EF1]">
-                free business consultation.
-              </span>
+              Expert Support at Every Stage of Your Business
             </motion.h1>
 
             {/* ONE-LINER */}
@@ -107,7 +104,7 @@ export default function ContactHero() {
               }}
               className="mt-5 max-w-[620px] text-[15px] font-medium leading-7 text-[#455F77] sm:text-[16px]"
             >
-              Talk to our experts, free consultation today.
+              We love answering your Queries!
             </motion.p>
 
             {/* DESCRIPTION */}
@@ -127,9 +124,7 @@ export default function ContactHero() {
               }}
               className="mt-3 max-w-[640px] text-[13px] leading-7 text-[#718398] sm:text-[14px] sm:leading-7"
             >
-              Have a question about GST, income tax, company registration,
-              accounting, compliance or another business requirement? Call,
-              WhatsApp, email or visit our Chennai office.
+              Call, WhatsApp, email or visit our Chennai office.
             </motion.p>
 
             {/* CTA BUTTONS */}
@@ -218,89 +213,6 @@ export default function ContactHero() {
               </a>
             </motion.div>
 
-            {/* BOTTOM INFO */}
-            <motion.div
-              initial={{
-                opacity: 0,
-                y: 16,
-              }}
-              animate={{
-                opacity: 1,
-                y: 0,
-              }}
-              transition={{
-                duration: 0.65,
-                delay: 0.3,
-                ease,
-              }}
-              className="
-                mt-8
-                flex
-                flex-col
-                gap-4
-                border-t
-                border-[#DCE5EF]
-                pt-5
-                sm:flex-row
-                sm:items-center
-                sm:gap-7
-              "
-            >
-              {/* EMAIL */}
-              <a
-                href="mailto:info@taxindiafirm.com"
-                className="group flex items-center gap-3"
-              >
-                <div
-                  className="
-                    flex
-                    h-9
-                    w-9
-                    shrink-0
-                    items-center
-                    justify-center
-                    rounded-[11px]
-                    bg-[#EAF3FF]
-                    text-[#246EF1]
-                    transition-all
-                    duration-300
-                    group-hover:bg-[#246EF1]
-                    group-hover:text-white
-                  "
-                >
-                  <MailIcon />
-                </div>
-
-                <div>
-                  <p className="text-[7px] font-bold uppercase tracking-[0.15em] text-[#96A7B8]">
-                    Email Us
-                  </p>
-
-                  <p className="mt-1 text-[12px] font-semibold text-[#425B72]">
-                    info@taxindiafirm.com
-                  </p>
-                </div>
-              </a>
-
-              <span className="hidden h-8 w-px bg-[#D7E2ED] sm:block" />
-
-              {/* OFFICE */}
-              <div className="flex items-center gap-3">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[11px] bg-[#EAF3FF] text-[#246EF1]">
-                  <LocationIcon />
-                </div>
-
-                <div>
-                  <p className="text-[7px] font-bold uppercase tracking-[0.15em] text-[#96A7B8]">
-                    Chennai Office
-                  </p>
-
-                  <p className="mt-1 text-[12px] font-semibold text-[#425B72]">
-                    Royapettah, Chennai
-                  </p>
-                </div>
-              </div>
-            </motion.div>
           </div>
 
           {/* =====================================================
@@ -506,58 +418,3 @@ function WhatsappIcon() {
   );
 }
 
-function MailIcon() {
-  return (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="none"
-      aria-hidden="true"
-    >
-      <rect
-        x="4"
-        y="6"
-        width="16"
-        height="12"
-        rx="2"
-        stroke="currentColor"
-        strokeWidth="1.6"
-      />
-
-      <path
-        d="M5 7L12 12L19 7"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-function LocationIcon() {
-  return (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="none"
-      aria-hidden="true"
-    >
-      <path
-        d="M19 10C19 15 12 21 12 21C12 21 5 15 5 10C5 6.13 8.13 3 12 3C15.87 3 19 6.13 19 10Z"
-        stroke="currentColor"
-        strokeWidth="1.6"
-      />
-
-      <circle
-        cx="12"
-        cy="10"
-        r="2.2"
-        stroke="currentColor"
-        strokeWidth="1.6"
-      />
-    </svg>
-  );
-}

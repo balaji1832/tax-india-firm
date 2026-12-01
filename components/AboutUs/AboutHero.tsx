@@ -6,14 +6,6 @@ import { motion } from "framer-motion";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
-const services = [
-  "Business Setup",
-  "Taxation",
-  "Accounting",
-  "Compliance",
-  "Legal",
-];
-
 export default function AboutHero() {
   return (
     <section className="relative overflow-hidden bg-[#FBFCFE] pb-16 pt-[112px] sm:pb-20 sm:pt-[125px] lg:pb-24 lg:pt-[142px]">
@@ -68,9 +60,9 @@ export default function AboutHero() {
                 xl:!text-[64px]
               "
             >
-              Making business
+              Your Trusted Partner for
               <span className="relative block w-fit !text-[#2E73F3]">
-                simpler to manage.
+                Business Growth.
                 <motion.span
                   initial={{ scaleX: 0 }}
                   animate={{ scaleX: 1 }}
@@ -87,16 +79,9 @@ export default function AboutHero() {
             {/* primary copy */}
 
             <p className="mt-8 max-w-[590px] text-[16px] leading-8 text-[#5F7288] sm:text-[17px]">
-              Professional support for taxation, accounting, compliance,
-              legal and business requirements.
-            </p>
-
-            {/* description */}
-
-            <p className="mt-5 max-w-[610px] text-[14px] leading-7 text-[#748499] sm:text-[15px] sm:leading-8">
-              Tax India Firm helps entrepreneurs and businesses access the
-              professional support they need to start, operate and grow with
-              greater clarity.
+              We take care of your business needs from start to growth,
+              helping you save time, stay compliant, and focus on what matters
+              most.
             </p>
 
             {/* buttons */}
@@ -162,18 +147,6 @@ export default function AboutHero() {
               </Link>
             </div>
 
-            {/* mini note */}
-
-            <div className="mt-9 flex max-w-[550px] items-start gap-3 border-t border-[#E1E7EE] pt-6">
-              <span className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#EAF2FF] text-[10px] font-bold text-[#2E73F3]">
-                ✓
-              </span>
-
-              <p className="text-[12px] leading-6 text-[#77889B] sm:text-[13px]">
-                One professional services point of contact for connected
-                business requirements.
-              </p>
-            </div>
           </motion.div>
 
           {/* =================================================
@@ -488,115 +461,6 @@ export default function AboutHero() {
           </motion.div>
         </div>
 
-        {/* =====================================================
-            BOTTOM SERVICE RIBBON
-        ===================================================== */}
-
-        <motion.div
-          initial={{
-            opacity: 0,
-            y: 20,
-          }}
-          animate={{
-            opacity: 1,
-            y: 0,
-          }}
-          transition={{
-            duration: 0.7,
-            delay: 0.35,
-            ease,
-          }}
-          className="
-            mt-12
-            overflow-hidden
-            rounded-[20px]
-            border
-            border-[#DDE6EF]
-            bg-white
-            shadow-[0_12px_35px_rgba(23,53,88,0.05)]
-
-            sm:mt-14
-            sm:rounded-[24px]
-          "
-        >
-          <div
-            className="
-              flex
-              flex-col
-
-              lg:flex-row
-              lg:items-center
-            "
-          >
-            {/* intro */}
-
-            <div
-              className="
-                border-b
-                border-[#E5EBF2]
-                px-5
-                py-4
-
-                sm:px-6
-
-                lg:w-[260px]
-                lg:border-b-0
-                lg:border-r
-              "
-            >
-              <p className="text-[8px] font-bold uppercase tracking-[0.17em] text-[#98A8B9]">
-                Supporting businesses across
-              </p>
-
-              <p className="mt-1 !text-[14px] !font-semibold !text-[#233E59]">
-                Connected professional services
-              </p>
-            </div>
-
-            {/* services */}
-
-            <div className="grid flex-1 grid-cols-2 sm:grid-cols-3 lg:grid-cols-5">
-              {services.map((service, index) => (
-                <motion.div
-                  key={service}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{
-                    duration: 0.45,
-                    delay: 0.55 + index * 0.05,
-                  }}
-                  className={`
-                    group
-                    flex
-                    min-h-[68px]
-                    items-center
-                    justify-center
-                    gap-2
-                    px-3
-                    text-center
-
-                    transition-colors
-                    duration-300
-
-                    hover:bg-[#F6F9FF]
-
-                    ${
-                      index !== services.length - 1
-                        ? "border-r border-[#E8EDF3]"
-                        : ""
-                    }
-                  `}
-                >
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#2E73F3] transition-transform duration-300 group-hover:scale-150" />
-
-                  <span className="text-[11px] font-semibold text-[#50667D] transition-colors group-hover:text-[#2E73F3] sm:text-[12px]">
-                    {service}
-                  </span>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </motion.div>
       </div>
     </section>
   );

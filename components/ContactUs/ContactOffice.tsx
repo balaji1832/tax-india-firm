@@ -206,13 +206,10 @@ export default function ContactOffice() {
               lg:!text-[52px]
             "
           >
-            Tell us about your requirement.
-            <span className="block !text-[#246EF1]">
-              Or visit our Chennai office.
-            </span>
+            Tell us your business needs or visit our Chennai office.
           </motion.h2>
 
-          <motion.p
+          {/* <motion.p
             initial={{
               opacity: 0,
               y: 16,
@@ -242,9 +239,12 @@ export default function ContactOffice() {
               sm:leading-8
             "
           >
-            Share your details with our team for a professional consultation,
-            or visit Tax India Firm in Royapettah, Chennai.
-          </motion.p>
+            <strong className="block font-semibold text-[#112842]">
+              Tax India Firm
+            </strong>
+            #10/32, 3rd Floor, Balaji Towers, Thiruvika Rd, opp. Sathyam
+            Theatre, Peters Colony, Royapettah, Chennai, Tamil Nadu 600014
+          </motion.p> */}
         </div>
 
         {/* =====================================================
@@ -958,32 +958,3 @@ function SmallMessageIcon() {
   );
 }
 
-/* =========================================================
-   LOCATION ICON
-========================================================= */
-
-function LocationIcon() {
-  return (
-    <svg
-      width="19"
-      height="19"
-      viewBox="0 0 24 24"
-      fill="none"
-      aria-hidden="true"
-    >
-      <path
-        d="M19 10C19 15 12 21 12 21C12 21 5 15 5 10C5 6.13 8.13 3 12 3C15.87 3 19 6.13 19 10Z"
-        stroke="currentColor"
-        strokeWidth="1.6"
-      />
-
-      <circle
-        cx="12"
-        cy="10"
-        r="2.2"
-        stroke="currentColor"
-        strokeWidth="1.6"
-      />
-    </svg>
-  );
-}

@@ -191,10 +191,10 @@ const bottomLinks: FooterLink[] = [
 ========================================================= */
 
 const company = {
-  phone1: "+91 9962674040",
+  phone1: "+91 9962574040",
   phone2: "+91 9962115050",
 
-  phone1Href: "tel:+919962674040",
+  phone1Href: "tel:+919962574040",
   phone2Href: "tel:+919962115050",
 
   email1: "info@taxindiafirm.com",
@@ -206,7 +206,7 @@ const company = {
   address:
     "#10/32, 3rd Floor, Balaji Towers, Thiruvika Rd, opp. Sathyam Theatre, Peters Colony, Royapettah, Chennai, Tamil Nadu 600014",
 
-  whatsapp: "https://wa.me/919962674040",
+  whatsapp: "https://wa.me/919962574040",
 };
 
 /* =========================================================
@@ -371,7 +371,7 @@ export default function Footer({
               <InfoLabel>Office Hours</InfoLabel>
 
               <div className="mt-2 space-y-1.5 font-body text-[12.5px] leading-5 !text-white/80">
-                <p>Monday to Saturday: 10:00 AM – 9:00 PM</p>
+                <p>Monday to Saturday: 10:00 AM – 7:00 PM</p>
 
                 <p>Sunday: Closed</p>
               </div>

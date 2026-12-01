@@ -132,44 +132,6 @@ export default function ContactHelp() {
               </span>
             </motion.h2>
 
-            {/* description */}
-
-            <motion.p
-              initial={{
-                opacity: 0,
-                y: 16,
-              }}
-              whileInView={{
-                opacity: 1,
-                y: 0,
-              }}
-              viewport={{
-                once: true,
-              }}
-              transition={{
-                duration: 0.6,
-                delay: 0.1,
-                ease,
-              }}
-              className="
-                mt-4
-                max-w-[520px]
-
-                text-[13px]
-                leading-6
-                text-[#65798F]
-
-                sm:mt-5
-                sm:text-[14px]
-                sm:leading-7
-
-                lg:text-[15px]
-                lg:leading-8
-              "
-            >
-              Not sure which service you need? Tell us about your requirement
-              and we&apos;ll help you identify the appropriate next step.
-            </motion.p>
           </motion.div>
 
           {/* =====================================================

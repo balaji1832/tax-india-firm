@@ -52,10 +52,10 @@ export default function ContactSupport() {
                 </a>
 
                 <a
-                  href="mailto:support@taxindiafirm.com"
+                  href="mailto:info@taxindiafirm.com"
                   className="block text-[14px] !text-[#A8CDFF]"
                 >
-                  support@taxindiafirm.com
+                  info@taxindiafirm.com
                 </a>
               </div>
             </div>
@@ -98,14 +98,14 @@ export default function ContactSupport() {
             </p>
 
             <a
-              href="mailto:hr@taxindiafirm.com"
+              href="mailto:admin@taxindiafirm.com"
               className="mt-6 block !text-[15px] !font-semibold !text-[#17314E]"
             >
-              hr@taxindiafirm.com
+              admin@taxindiafirm.com
             </a>
 
             <a
-              href="mailto:hr@taxindiafirm.com?subject=Resume%20Submission%20-%20Tax%20India%20Firm"
+              href="mailto:admin@taxindiafirm.com?subject=Resume%20Submission%20-%20Tax%20India%20Firm"
               className="
                 mt-6
                 inline-flex
