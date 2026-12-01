@@ -134,12 +134,12 @@ export default function HowWeWork() {
             "
           >
             Clear steps.
-            <span className="block !text-[#246EF1]">
+            <span className="block whitespace-nowrap !text-[clamp(17px,5vw,38px)] !text-[#246EF1] sm:whitespace-normal sm:!text-[48px] lg:!text-[54px]">
               Connected from start to support.
             </span>
           </motion.h2>
 
-          <motion.p
+          {/* <motion.p
             initial={{
               opacity: 0,
               y: 18,
@@ -170,7 +170,7 @@ export default function HowWeWork() {
             Our process begins by understanding the requirement, clarifying the
             next steps and providing practical professional support as business
             needs evolve.
-          </motion.p>
+          </motion.p> */}
         </div>
 
         {/* =====================================================

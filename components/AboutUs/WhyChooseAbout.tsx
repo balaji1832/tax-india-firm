@@ -123,27 +123,29 @@ export default function WhyChooseAbout() {
               ease,
             }}
             className="
-              mx-auto
+              !mx-auto
               mt-5
-              max-w-[850px]
+              w-full
+              max-w-[1000px]
 
-              !text-[38px]
+              !text-center
+              !text-[clamp(21px,5.5vw,54px)]
               !font-[700]
               !leading-[1.04]
               !tracking-[-0.048em]
               !text-[#112842]
 
-              sm:!text-[48px]
-              lg:!text-[54px]
             "
           >
-            Professional support built to
-            <span className="block !text-[#246EF1]">
+            <span className="block w-full whitespace-nowrap text-center">
+              Professional support built to
+            </span>
+            <span className="block w-full whitespace-nowrap text-center !text-[#246EF1]">
               simplify business.
             </span>
           </motion.h2>
 
-          <motion.p
+          {/* <motion.p
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -167,7 +169,7 @@ export default function WhyChooseAbout() {
           >
             Professional expertise, practical support and connected services
             designed around the real requirements of businesses.
-          </motion.p>
+          </motion.p> */}
         </div>
 
         {/* =====================================================

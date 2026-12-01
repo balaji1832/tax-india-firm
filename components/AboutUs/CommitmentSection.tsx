@@ -21,7 +21,30 @@ export default function CommitmentSection() {
               Our commitment
             </span>
 
-            <div className="mt-8 space-y-1">
+            <div className="mt-8 space-y-1 sm:hidden">
+              {["Accessible. Understandable.", "Practical."].map(
+                (line, index) => (
+                  <motion.p
+                    key={line}
+                    initial={{ opacity: 0, x: -24 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{
+                      duration: 0.6,
+                      delay: index * 0.1,
+                      ease,
+                    }}
+                    className={`whitespace-nowrap !text-[clamp(23px,7vw,36px)] !font-[700] !leading-[1.02] !tracking-[-0.055em] ${
+                      index === 1 ? "!text-[#246EF1]" : "!text-[#112842]"
+                    }`}
+                  >
+                    {line}
+                  </motion.p>
+                ),
+              )}
+            </div>
+
+            <div className="mt-8 hidden space-y-1 sm:block">
               {["Accessible.", "Understandable.", "Practical."].map(
                 (word, index) => (
                   <motion.p

@@ -24,8 +24,9 @@ export default function ContactUsPage() {
       <ContactHero />
       <ContactOffice />
       <ContactEnquiries />
-      <ContactHelp />
       <ContactSupport />
+      <ContactHelp />
+      
       <ContactCTA />
     </main>
   );

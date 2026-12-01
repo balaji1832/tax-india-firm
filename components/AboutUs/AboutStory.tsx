@@ -25,9 +25,13 @@ export default function AboutStory() {
               </span>
             </div>
 
-            <h2 className="mt-5 max-w-[650px] !text-[38px] !font-[700] !leading-[1.05] !tracking-[-0.048em] !text-[#112842] sm:!text-[48px] lg:!text-[56px]">
-              Helping businesses start,
-              <span className="block !text-[#246EF1]">manage and grow.</span>
+            <h2 className="mt-5 max-w-[650px] !text-[27px] !font-[700] !leading-[1.05] !tracking-[-0.048em] !text-[#112842] min-[380px]:!text-[30px] sm:!text-[40px] lg:!text-[42px] xl:!text-[46px]">
+              <span className="block whitespace-nowrap">
+                Helping businesses start,
+              </span>
+              <span className="block whitespace-nowrap !text-[#246EF1]">
+                manage and grow.
+              </span>
             </h2>
           </motion.div>
 
@@ -68,6 +72,71 @@ export default function AboutStory() {
             </div>
           </motion.div>
         </div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.7, delay: 0.1, ease }}
+          className="relative mt-10 overflow-hidden rounded-[28px] bg-[#102F50] px-6 py-7 text-white shadow-[0_24px_60px_rgba(16,47,80,0.14)] sm:px-8 sm:py-8 lg:mt-12 lg:px-10"
+        >
+          <div className="pointer-events-none absolute -right-[110px] -top-[130px] h-[340px] w-[340px] rounded-full border border-white/10" />
+          <div className="pointer-events-none absolute right-[50px] top-[20px] h-[180px] w-[180px] rounded-full border border-dashed border-white/10" />
+          <div className="pointer-events-none absolute -left-[80px] bottom-[-100px] h-[260px] w-[260px] rounded-full bg-[#246EF1]/20 blur-[70px]" />
+
+          <div className="relative z-10 flex flex-col gap-7 lg:flex-row lg:items-center lg:justify-between">
+            <div className="flex items-start gap-5">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[16px] bg-white text-[#246EF1] shadow-[0_10px_30px_rgba(0,0,0,0.12)]">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M12 3L19 6V11C19 15.6 16.3 18.9 12 21C7.7 18.9 5 15.6 5 11V6L12 3Z"
+                    stroke="currentColor"
+                    strokeWidth="1.7"
+                  />
+                  <path
+                    d="M9 12L11.2 14.2L15.6 9.7"
+                    stroke="currentColor"
+                    strokeWidth="1.7"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </div>
+
+              <div>
+                <p className="text-[8px] font-bold uppercase tracking-[0.18em] !text-[#9CC7FF]">
+                  Quality Framework
+                </p>
+                <p className="mt-2 !text-[25px] !font-[700] !tracking-[-0.035em] !text-white sm:!text-[30px]">
+                  ISO 9001:2015 Certified
+                </p>
+                <p className="mt-3 max-w-[680px] text-[13px] leading-6 !text-white/60 sm:text-[14px] sm:leading-7">
+                  Certified organisation with a structured approach to
+                  professional support.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap gap-2.5 lg:max-w-[390px] lg:justify-end">
+              {["Structured Process", "Professional Support", "Business Focused"].map(
+                (item) => (
+                  <div
+                    key={item}
+                    className="rounded-full border border-white/10 bg-white/[0.06] px-4 py-2 text-[9px] font-semibold !text-white/75 backdrop-blur-xl"
+                  >
+                    {item}
+                  </div>
+                ),
+              )}
+            </div>
+          </div>
+        </motion.div>
       </div>
     </section>
   );

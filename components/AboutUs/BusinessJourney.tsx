@@ -32,32 +32,29 @@ export default function BusinessJourney() {
   return (
     <section className="bg-white py-20 sm:py-24 lg:py-32">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10 xl:px-12">
-        <div className="grid gap-12 lg:grid-cols-[0.78fr_1.22fr] lg:gap-16">
+        <div>
           <motion.div
             initial={{ opacity: 0, y: 28 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7, ease }}
+            className="text-center"
           >
             <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#246EF1]">
               Supporting every stage
             </span>
 
-            <h2 className="mt-5 max-w-[560px] !text-[39px] !font-[700] !leading-[1.05] !tracking-[-0.048em] !text-[#112842] sm:!text-[50px]">
-              Different stage.
-              <span className="block !text-[#246EF1]">
+            <h2 className="!mx-auto mt-5 w-full max-w-[760px] !text-center !text-[26px] !font-[700] !leading-[1.05] !tracking-[-0.048em] !text-[#112842] min-[380px]:!text-[29px] sm:!text-[40px] lg:!text-[42px] xl:!text-[44px]">
+              <span className="block w-full whitespace-nowrap text-center">
+                Different stage.
+              </span>
+              <span className="block w-full whitespace-nowrap text-center !text-[#246EF1]">
                 Different requirements.
               </span>
             </h2>
-
-            <p className="mt-6 max-w-[520px] text-[14px] leading-7 text-[#64778E] sm:text-[15px] sm:leading-8">
-              Our services are structured around where a business is in its
-              journey rather than treating every business as though it has the
-              same needs.
-            </p>
           </motion.div>
 
-          <div className="relative">
+          <div className="relative mx-auto mt-12 max-w-[1080px] sm:mt-16">
             <div className="absolute bottom-6 left-[25px] top-6 w-px bg-[#C8DCF5] sm:left-[33px]" />
 
             <div className="space-y-5">

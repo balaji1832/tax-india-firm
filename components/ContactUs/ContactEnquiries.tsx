@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
-type EnquiryType = "phone" | "whatsapp" | "mail";
+type EnquiryType = "phone" | "whatsapp" | "mail" | "location";
 
 const enquiries: {
   label: string;
@@ -33,6 +33,14 @@ const enquiries: {
     description: "Share your enquiry with our team.",
     href: "mailto:info@taxindiafirm.com",
     type: "mail",
+  },
+  {
+    label: "Visit Us",
+    value: "Chennai Office",
+    description:
+      "#10/32, 3rd Floor, Balaji Towers, Thiruvika Rd, opp. Sathyam Theatre, Peters Colony, Royapettah, Chennai, Tamil Nadu 600014",
+    href: "https://www.google.com/maps/search/?api=1&query=Tax+India+Firm+Balaji+Towers+Royapettah+Chennai",
+    type: "location",
   },
 ];
 
@@ -152,46 +160,13 @@ export default function ContactEnquiries() {
             </span>
           </motion.h2>
 
-          <motion.p
-            initial={{
-              opacity: 0,
-              y: 14,
-            }}
-            whileInView={{
-              opacity: 1,
-              y: 0,
-            }}
-            viewport={{
-              once: true,
-            }}
-            transition={{
-              duration: 0.6,
-              delay: 0.1,
-              ease,
-            }}
-            className="
-              mx-auto
-              mt-4
-              max-w-[680px]
-
-              text-[13px]
-              leading-6
-              text-[#6B7E92]
-
-              sm:text-[14px]
-              sm:leading-7
-            "
-          >
-            Choose the easiest way to connect with Tax India Firm and our team
-            will assist you with your business requirement.
-          </motion.p>
         </div>
 
         {/* =====================================================
             CONTACT OPTIONS
         ===================================================== */}
 
-        <div className="mt-9 grid gap-4 sm:mt-10 md:grid-cols-3">
+        <div className="mt-9 grid gap-4 sm:mt-10 md:grid-cols-2 xl:grid-cols-4">
           {enquiries.map((item, index) => (
             <motion.a
               key={item.label}
@@ -580,6 +555,31 @@ function EnquiryIcon({
           stroke="currentColor"
           strokeWidth="1.6"
           strokeLinecap="round"
+        />
+      </svg>
+    );
+  }
+
+  if (type === "location") {
+    return (
+      <svg
+        width="19"
+        height="19"
+        viewBox="0 0 24 24"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M19 10C19 15 12 21 12 21C12 21 5 15 5 10C5 6.13 8.13 3 12 3C15.87 3 19 6.13 19 10Z"
+          stroke="currentColor"
+          strokeWidth="1.6"
+        />
+        <circle
+          cx="12"
+          cy="10"
+          r="2.2"
+          stroke="currentColor"
+          strokeWidth="1.6"
         />
       </svg>
     );

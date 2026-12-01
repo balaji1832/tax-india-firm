@@ -47,20 +47,23 @@ export default function AboutHero() {
             <h1
               className="
                 mt-6
-                max-w-[650px]
-                !text-[42px]
+                max-w-[760px]
+                !text-[27px]
                 !font-[700]
                 !leading-[1]
                 !tracking-[-0.052em]
                 !text-[#10263F]
 
-                sm:!text-[52px]
-                md:!text-[57px]
-                lg:!text-[60px]
-                xl:!text-[64px]
+                min-[380px]:!text-[30px]
+                sm:!text-[40px]
+                md:!text-[44px]
+                lg:!text-[44px]
+                xl:!text-[48px]
               "
             >
-              Your Trusted Partner for
+              <span className="whitespace-nowrap">
+                Your Trusted Partner for
+              </span>
               <span className="relative block w-fit !text-[#2E73F3]">
                 Business Growth.
                 <motion.span
@@ -254,41 +257,15 @@ export default function AboutHero() {
 
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0F263F]/10 to-transparent" />
 
-              {/* =================================================
-                  IMAGE CONTENT
-              ================================================= */}
-
-              <motion.div
-                initial={{ opacity: 0, y: 22 }}
+              <motion.span
+                initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  duration: 0.7,
-                  delay: 0.45,
-                  ease,
-                }}
-                className="absolute bottom-0 left-0 right-0 p-5 sm:p-7"
+                transition={{ duration: 0.6, delay: 0.45, ease }}
+                className="absolute bottom-5 left-5 text-[8px] font-bold uppercase tracking-[0.18em] !text-[#A6CAFF] sm:bottom-7 sm:left-7"
               >
-                <div className="max-w-[470px]">
-                  <span className="text-[8px] font-bold uppercase tracking-[0.18em] !text-[#A6CAFF]">
-                    Professional Support
-                  </span>
+                Professional Support
+              </motion.span>
 
-                  <p
-                    className="
-                      mt-2
-                      !text-[20px]
-                      !font-semibold
-                      !leading-7
-                      !tracking-[-0.02em]
-                      !text-white
-
-                      sm:!text-[23px]
-                    "
-                  >
-                    Helping businesses make the next move with clarity.
-                  </p>
-                </div>
-              </motion.div>
             </div>
 
             {/* =================================================

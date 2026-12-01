@@ -240,29 +240,34 @@ export default function AboutServices() {
     {/* Heading */}
     <h2
       className="
-        mx-auto
+        !mx-auto
         mt-5
+        w-full
         max-w-[820px]
 
-        !text-[38px]
+        !text-center
+        !text-[30px]
         !font-[700]
         !leading-[1.04]
         !tracking-[-0.048em]
         !text-[#112842]
 
+        min-[380px]:!text-[32px]
         sm:!text-[48px]
         lg:!text-[55px]
       "
     >
-      Expertise shaped around
-      <span className="block !text-[#246EF1]">
+      <span className="block w-full whitespace-nowrap text-center">
+        Expertise shaped around
+      </span>
+      <span className="block w-full whitespace-nowrap text-center !text-[#246EF1]">
         your business journey.
       </span>
     </h2>
   </motion.div>
 
   {/* Paragraph */}
-  <motion.p
+  {/* <motion.p
     initial={{
       opacity: 0,
       y: 22,
@@ -296,7 +301,7 @@ export default function AboutServices() {
     From the first registration to taxation, accounting, compliance,
     legal documentation and ongoing advisory, our services are designed
     around practical business requirements.
-  </motion.p>
+  </motion.p> */}
 </div>
 
         {/* =====================================================
