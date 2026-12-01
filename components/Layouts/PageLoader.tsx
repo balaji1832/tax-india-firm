@@ -833,21 +833,7 @@ export default function PageLoader({
                 Tax India Firm
               </p>
 
-              <p
-                className="
-                  mt-1.5
-
-                  text-[9px]
-                  font-semibold
-                  uppercase
-
-                  tracking-[0.19em]
-
-                  text-[#8393A7]
-                "
-              >
-                Business • Tax • Compliance
-              </p>
+              
             </motion.div>
 
             {/* =================================================
