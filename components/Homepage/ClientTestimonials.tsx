@@ -374,29 +374,10 @@ export default function ClientTestimonials() {
             className="
               inline-flex
               items-center
-              gap-2
-
-              rounded-full
-
-              border
-              border-[#3478F6]/15
-
-              bg-[#F5F8FF]
-
-              px-3
-              py-1.5
+              gap-3
             "
           >
-            <span
-              className="
-                h-[6px]
-                w-[6px]
-
-                rounded-full
-
-                bg-[#3478F6]
-              "
-            />
+            <span className="h-px w-9 bg-[#3478F6]/45 sm:w-11" />
 
             <span
               className="
@@ -413,6 +394,7 @@ export default function ClientTestimonials() {
             >
               Client Reviews
             </span>
+            <span className="h-px w-9 bg-[#3478F6]/45 sm:w-11" />
           </motion.div>
 
           <motion.h2

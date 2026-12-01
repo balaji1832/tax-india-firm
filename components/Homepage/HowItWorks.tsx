@@ -111,12 +111,13 @@ export default function HowItWorksCollisionFixedFinal() {
               whileInView={{ opacity: 1, y: 0, scale: 1 }}
               viewport={{ once: true, amount: 0.65 }}
               transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
-              className="inline-flex items-center gap-2 rounded-full border border-[#2D8CFF]/15 bg-white/88 px-3.5 py-1.5 shadow-[0_8px_24px_rgba(45,140,255,0.07)] backdrop-blur-xl"
+              className="inline-flex items-center gap-3"
             >
-              <span className="h-2 w-2 rounded-full bg-[#2563EB] shadow-[0_0_12px_rgba(45,130,255,0.6)]" />
+              <span className="h-px w-9 bg-[#2563EB]/45 xl:w-11" />
               <span className="font-body text-[10px] font-extrabold uppercase tracking-[0.17em] text-[#2563EB] xl:text-[10.5px]">
                 Simple Process
               </span>
+              <span className="h-px w-9 bg-[#2563EB]/45 xl:w-11" />
             </motion.div>
 
             <motion.h2
@@ -271,11 +272,12 @@ export default function HowItWorksCollisionFixedFinal() {
           transition={{ duration: 0.58, ease: [0.22, 1, 0.36, 1] }}
           className="mx-auto mb-12 max-w-[720px] text-center sm:mb-14"
         >
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#2D8CFF]/15 bg-white px-3 py-2 shadow-[0_8px_22px_rgba(45,140,255,0.07)]">
-            <span className="h-2 w-2 rounded-full bg-[#2D8CFF]" />
+          <div className="inline-flex items-center gap-3">
+            <span className="h-px w-9 bg-[#2D8CFF]/45 sm:w-11" />
             <span className="font-body text-[10px] font-extrabold uppercase tracking-[0.17em] text-[#2D8CFF]">
               Simple Process
             </span>
+            <span className="h-px w-9 bg-[#2D8CFF]/45 sm:w-11" />
           </div>
 
           <h2 className="mt-4 font-heading text-[30px] font-bold leading-[1.07] tracking-[-0.04em] text-[#101B34] sm:text-[40px] md:text-[46px]">

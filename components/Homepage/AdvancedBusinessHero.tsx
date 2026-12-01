@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Building2, FileText, Layers3, ShieldCheck } from "lucide-react";
 import { useRouter } from "next/navigation";
 import {
   AnimatePresence,
@@ -54,6 +53,8 @@ const searchPlaceholderPhrases = [
   "Search ITR Filing...",
 ] as const;
 
+const heroActionWords = ["Start", "Manage", "Grow"] as const;
+
 const introContainer: Variants = {
   hidden: {},
   visible: {
@@ -61,15 +62,6 @@ const introContainer: Variants = {
       delayChildren: 0.08,
       staggerChildren: 0.16,
     },
-  },
-};
-
-const badgeReveal: Variants = {
-  hidden: { opacity: 0, y: -12 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.9, ease: EASE },
   },
 };
 
@@ -794,8 +786,43 @@ export default function BusinessHero() {
   const [placeholderPhraseIndex, setPlaceholderPhraseIndex] = useState(0);
   const [placeholderDeleting, setPlaceholderDeleting] = useState(false);
   const [searchHovered, setSearchHovered] = useState(false);
+  const [typedAction, setTypedAction] = useState("Start");
+  const [actionIndex, setActionIndex] = useState(0);
+  const [actionDeleting, setActionDeleting] = useState(false);
 
   const searchContainerRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (reduceMotion) return;
+
+    const currentWord = heroActionWords[actionIndex];
+    const wordComplete = !actionDeleting && typedAction === currentWord;
+    const wordCleared = actionDeleting && typedAction.length === 0;
+
+    const timeout = window.setTimeout(
+      () => {
+        if (wordComplete) {
+          setActionDeleting(true);
+          return;
+        }
+
+        if (wordCleared) {
+          setActionDeleting(false);
+          setActionIndex((current) => (current + 1) % heroActionWords.length);
+          return;
+        }
+
+        setTypedAction((current) =>
+          actionDeleting
+            ? current.slice(0, -1)
+            : currentWord.slice(0, current.length + 1),
+        );
+      },
+      wordComplete ? 1250 : wordCleared ? 220 : actionDeleting ? 65 : 105,
+    );
+
+    return () => window.clearTimeout(timeout);
+  }, [actionDeleting, actionIndex, reduceMotion, typedAction]);
 
   /* =======================================================
      CONTINUOUS SEARCH PLACEHOLDER TYPING
@@ -1050,7 +1077,14 @@ export default function BusinessHero() {
                 variants={headlineReveal}
                 className="mt-5 max-w-[690px] font-heading text-[33px] font-bold leading-[1.09] tracking-[-0.055em] !text-[#10233D] min-[420px]:text-[37px] sm:text-[40px] lg:text-[clamp(40px,3.3vw,48px)]"
               >
-                Helping people to <span className="text-[#1766D6]">Start, Manage &amp; Grow</span> Their business successfully!
+                Helping people to{" "}
+                <span className="inline-block min-w-[4.1em] whitespace-nowrap text-[#1766D6]">
+                  {reduceMotion ? "Start, Manage & Grow" : typedAction}
+                  {!reduceMotion && (
+                    <span className="ml-[0.04em] inline-block h-[0.86em] w-[2px] animate-pulse bg-[#1766D6] align-[-0.05em]" />
+                  )}
+                </span>{" "}
+                Their business successfully!
               </motion.h1>
 
               <motion.p
@@ -1511,73 +1545,55 @@ export default function BusinessHero() {
               grid-cols-2
               gap-2.5
 
-              sm:grid-cols-4
+              sm:grid-cols-3
               sm:gap-3
             "
           >
             <QuickLink
               href="/business/registration"
-              label="Start a business"
-              icon={<Building2 size={20} strokeWidth={1.8} />}
+              label="Business Setup"
+              number="01"
+            />
+
+            <QuickLink
+              href="/business/license"
+              label="Business Licenses"
+              number="02"
             />
 
             <QuickLink
               href="/taxation/gst"
-              label="Get GST support"
-              icon={<Layers3 size={20} strokeWidth={1.8} />}
+              label="GST Registration and Filing"
+              number="03"
             />
 
             <QuickLink
-              href="/itr/income-tax-return-filing"
-              label="File your income tax"
-              icon={<FileText size={20} strokeWidth={1.8} />}
+              href="/itr"
+              label="Income Tax Filing"
+              number="04"
             />
 
             <QuickLink
-              href="/legal/ip"
-              label="Protect your brand"
-              icon={<ShieldCheck size={20} strokeWidth={1.8} />}
+              href="/legal/ip/trademark-registration"
+              label="Trademark Registration"
+              number="05"
+            />
+
+            <QuickLink
+              href="/legal/contracts"
+              label="Business Agreements"
+              number="06"
             />
           </motion.div>
 
-          {/* ===============================================
-              SUPPORT LINE
-          =============================================== */}
-
-          <motion.div
-            variants={supportReveal}
-            initial={false}
-            animate="visible"
-            className="
-              mt-4
-              flex
-              w-auto
-              max-w-[680px]
-              items-start
-              justify-center
-              gap-2
-              rounded-full
-              border
-              border-[#DCE6F2]
-              bg-[#F4F8FD]
-              px-3.5
-              py-1.5
-              text-center
-              backdrop-blur-[6px]
-              font-body
-              text-[11px]
-              font-medium
-              leading-5
-              !text-[#476582]
-
-              sm:items-center
-              sm:text-[12px]
-            "
+          <motion.div variants={supportReveal} initial={false} animate="visible" className="mt-5 flex justify-center">
+            <Link
+              href="/business"
+              className="group inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#1766D6] px-6 py-2.5 font-body text-[12px] font-semibold !text-white shadow-[0_12px_28px_rgba(23,102,214,0.20)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#1055B6] hover:shadow-[0_16px_34px_rgba(23,102,214,0.28)] sm:text-[13px]"
           >
-            <SparkIcon className="mt-[3px] h-[13px] w-[13px] shrink-0 !text-[#1766D6] sm:mt-0" />
-            <span>
-              Registration, Taxation, Compliance & Legal Support . All in One Place .
-            </span>
+              Explore business services
+              <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </Link>
           </motion.div>
 
         </div>
@@ -1757,11 +1773,11 @@ function PremiumHeroBackdrop() {
 function QuickLink({
   href,
   label,
-  icon,
+  number,
 }: {
   href: string;
   label: string;
-  icon: ReactNode;
+  number: string;
 }) {
   return (
     <motion.div variants={chipReveal} className="min-w-0">
@@ -1797,8 +1813,8 @@ function QuickLink({
           lg:min-h-[74px]
         "
       >
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EAF2FF] text-[#1766D6]">
-          {icon}
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EAF2FF] text-[11px] font-bold tracking-[0.08em] text-[#1766D6]">
+          {number}
         </span>
         <span className="min-w-0 flex-1">{label}</span>
         <ArrowRightIcon className="h-4 w-4 shrink-0 text-[#1766D6] transition-transform group-hover:translate-x-1" />
@@ -2151,26 +2167,6 @@ function ShieldCheckIcon({
         strokeWidth="1.8"
         strokeLinecap="round"
         strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-function SparkIcon({
-  className = "",
-}: {
-  className?: string;
-}) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      className={className}
-      aria-hidden="true"
-    >
-      <path
-        d="M12 3L13.6 8.4L19 10L13.6 11.6L12 17L10.4 11.6L5 10L10.4 8.4L12 3Z"
-        fill="currentColor"
       />
     </svg>
   );

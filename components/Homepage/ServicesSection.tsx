@@ -1,11 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import {
-  ArrowLeft,
-  ArrowRight,
   ArrowUpRight,
   Building2,
   Calculator,
@@ -157,33 +155,50 @@ function ServiceDetails({ service, index, compact = false }: {
   );
 }
 
+function MobileServiceCard({ service, index }: { service: ServiceItem; index: number }) {
+  const Icon = service.icon;
+
+  return (
+    <motion.article
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.55, delay: index * 0.04, ease }}
+      className="group overflow-hidden rounded-[24px] border border-[#D9E4F0] bg-white p-5 shadow-[0_18px_48px_-35px_rgba(17,58,105,.38)] transition-all duration-300 hover:-translate-y-1 hover:border-[#123453] hover:bg-[#123453] sm:p-6"
+    >
+      <div className="flex items-start justify-between gap-4">
+        <span
+          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl transition-colors duration-300 group-hover:bg-white/10 group-hover:!text-[#9DCDFF]"
+          style={{ color: service.accent, backgroundColor: service.soft }}
+        >
+          <Icon size={21} strokeWidth={1.8} aria-hidden="true" />
+        </span>
+        <span className="text-[10px] font-bold tracking-[0.16em] text-[#1766D6] group-hover:text-[#91C4FF]">
+          {String(index + 1).padStart(2, "0")}
+        </span>
+      </div>
+      <p className="mt-6 text-[9px] font-bold uppercase tracking-[0.16em] text-[#1766D6] group-hover:text-[#91C4FF]">
+        {service.category}
+      </p>
+      <h3 className="mt-2 font-heading text-[24px] font-semibold tracking-[-0.035em] !text-[#123453] group-hover:!text-white">
+        {service.title}
+      </h3>
+      <p className="mt-3 text-[13px] leading-6 text-[#687C92] group-hover:text-[#C9DDF0]">
+        {service.description}
+      </p>
+      <Link
+        href={service.href}
+        className="mt-5 inline-flex items-center gap-2 text-[12px] font-semibold !text-[#1766D6] group-hover:!text-white"
+      >
+        {service.cta} <ArrowUpRight size={15} aria-hidden="true" />
+      </Link>
+    </motion.article>
+  );
+}
+
 export default function ServicesSection() {
   const reduceMotion = useReducedMotion();
   const [activeIndex, setActiveIndex] = useState(0);
-  const [slideIndex, setSlideIndex] = useState(0);
-  const trackRef = useRef<HTMLDivElement>(null);
-
-  const moveSlides = (direction: -1 | 1) => {
-    const track = trackRef.current;
-    if (!track) return;
-    const visible = window.matchMedia("(min-width: 640px)").matches ? 2 : 1;
-    const lastStart = services.length - visible;
-    const currentPage = Math.floor(slideIndex / visible);
-    const nextPage = (currentPage + direction + Math.ceil(services.length / visible)) % Math.ceil(services.length / visible);
-    const next = Math.min(nextPage * visible, lastStart);
-    const target = track.children[next] as HTMLElement | undefined;
-    if (!target) return;
-    setSlideIndex(next);
-    track.scrollTo({ left: target.offsetLeft, behavior: reduceMotion ? "auto" : "smooth" });
-  };
-
-  const updateSlideIndex = () => {
-    const track = trackRef.current;
-    const first = track?.firstElementChild as HTMLElement | null;
-    if (!track || !first) return;
-    const gap = Number.parseFloat(window.getComputedStyle(track).columnGap) || 0;
-    setSlideIndex(Math.round(track.scrollLeft / (first.offsetWidth + gap)));
-  };
 
   return (
     <section className="relative overflow-hidden bg-white py-12 sm:py-10 lg:py-14">
@@ -248,47 +263,14 @@ export default function ServicesSection() {
           })}
         </div>
 
-        <div className="mt-10 lg:hidden">
-          <div
-            ref={trackRef}
-            onScroll={updateSlideIndex}
-            className="relative flex snap-x snap-mandatory gap-4 overflow-x-auto rounded-[26px] pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-            aria-label="Professional services"
-          >
-            {services.map((service, index) => (
-              <article
-                key={service.href}
-                className="w-full shrink-0 snap-start overflow-hidden rounded-[24px] border border-[#D9E4F0] shadow-[0_18px_48px_-35px_rgba(17,58,105,.38)] sm:w-[calc(50%_-_0.5rem)]"
-              >
-                <ServiceDetails service={service} index={index} compact />
-              </article>
-            ))}
-          </div>
-          <div className="mt-5 flex items-center justify-between gap-4">
-            <p className="text-[12px] font-semibold tracking-[0.12em] text-[#6D8095]">
-              <span className="sm:hidden">{String(slideIndex + 1).padStart(2, "0")}</span>
-              <span className="hidden sm:inline">{String(Math.floor(slideIndex / 2) * 2 + 1).padStart(2, "0")}–{String(Math.min(Math.floor(slideIndex / 2) * 2 + 2, services.length)).padStart(2, "0")}</span>
-              <span className="mx-2 text-[#B8C8D8]">/</span>
-              {String(services.length).padStart(2, "0")}
-            </p>
-            <div className="flex items-center gap-2">
-              <button type="button" onClick={() => moveSlides(-1)} aria-label="Previous services" className="flex h-11 w-11 items-center justify-center rounded-full border border-[#D9E4F0] bg-white text-[#1766D6] transition-colors hover:bg-[#EDF5FF]">
-                <ArrowLeft size={18} aria-hidden="true" />
-              </button>
-              <button type="button" onClick={() => moveSlides(1)} aria-label="Next services" className="flex h-11 w-11 items-center justify-center rounded-full bg-[#1766D6] text-white transition-colors hover:bg-[#1055B6]">
-                <ArrowRight size={18} aria-hidden="true" />
-              </button>
-            </div>
-          </div>
+        <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2 lg:hidden" aria-label="Professional services">
+          {services.map((service, index) => (
+            <MobileServiceCard key={service.href} service={service} index={index} />
+          ))}
         </div>
 
-        <div className="mt-7 flex flex-col gap-4 rounded-[22px] border border-[#DCE6F2] bg-[#F7FAFF] px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] font-medium text-[#74869A] sm:text-[12px]">
-            <span>✓ Clear documentation</span>
-            <span>✓ Professional filing</span>
-            <span>✓ End-to-end support</span>
-          </div>
-          <Link href="/contact-us" className="inline-flex shrink-0 items-center gap-2 text-[12px] font-semibold text-[#1766D6] sm:text-[13px]">
+        <div className="mt-7 flex justify-end">
+          <Link href="/contact-us" className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-[#DCE6F2] bg-[#F7FAFF] px-5 py-2 text-[12px] font-semibold text-[#1766D6] transition-colors hover:border-[#1766D6] hover:bg-[#EDF5FF] sm:text-[13px]">
             View all services <ArrowUpRight size={14} aria-hidden="true" />
           </Link>
         </div>

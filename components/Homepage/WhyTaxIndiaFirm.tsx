@@ -427,46 +427,10 @@ export default function WhyTaxIndiaFirm() {
             className="
               inline-flex
               items-center
-              gap-2.5
-
-              rounded-full
-
-              border
-              border-[#2D8CFF]/20
-
-              bg-white/75
-
-              px-3.5
-              py-2
-
-              shadow-[0_12px_34px_-22px_rgba(36,102,190,0.38)]
-
-              sm:backdrop-blur-xl
+              gap-3
             "
           >
-            <motion.span
-              animate={
-                    pauseDecorativeMotion
-                      ? undefined
-                      : {
-                      scale: [1, 1.28, 1],
-                      opacity: [0.65, 1, 0.65],
-                    }
-              }
-              transition={{
-                duration: 2.8,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-              className="
-                h-[7px]
-                w-[7px]
-
-                rounded-full
-
-                bg-[#2D8CFF]
-              "
-            />
+            <span className="h-px w-9 bg-[#2D8CFF]/45 sm:w-11" />
 
             <span
               className="
@@ -483,6 +447,7 @@ export default function WhyTaxIndiaFirm() {
             >
               Simple Process
             </span>
+            <span className="h-px w-9 bg-[#2D8CFF]/45 sm:w-11" />
           </motion.div>
 
           {/* HEADING */}

@@ -471,49 +471,12 @@ export default function FinalCtaBanner() {
             variants={fadeUp}
             className="
               mx-auto
-
               inline-flex
               items-center
-              gap-2
-
-              rounded-full
-
-              border
-              border-[#DCE5F3]
-
-              bg-white/90
-
-              px-3.5
-              py-2
-
-              shadow-[0_8px_25px_-18px_rgba(15,23,42,0.25)]
-
-              backdrop-blur-md
+              gap-3
             "
           >
-            <motion.span
-              animate={
-                reduceMotion
-                  ? undefined
-                  : {
-                      scale: [1, 1.25, 1],
-                      opacity: [0.65, 1, 0.65],
-                    }
-              }
-              transition={{
-                duration: 2.8,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-              className="
-                h-[7px]
-                w-[7px]
-
-                rounded-full
-
-                bg-[#2563EB]
-              "
-            />
+            <span className="h-px w-9 bg-[#2563EB]/45 sm:w-11" />
 
             <span
               className="
@@ -530,6 +493,7 @@ export default function FinalCtaBanner() {
             >
               Tax India Firm
             </span>
+            <span className="h-px w-9 bg-[#2563EB]/45 sm:w-11" />
           </motion.div>
 
           {/* =================================================

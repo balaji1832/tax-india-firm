@@ -377,33 +377,10 @@ export default function StartupPackages() {
             className="
               inline-flex
               items-center
-              gap-2
-
-              rounded-full
-
-              border
-              border-white/35
-
-              bg-white/[0.15]
-
-              px-3.5
-              py-[6px]
-
-              shadow-[inset_0_1px_0_rgba(255,255,255,.18)]
-
-              backdrop-blur-md
+              gap-3
             "
           >
-            <span
-              className="
-                h-[6px]
-                w-[6px]
-
-                rounded-full
-
-                bg-white
-              "
-            />
+            <span className="h-px w-9 bg-white/65 sm:w-11" />
 
             <span
               className="
@@ -420,6 +397,7 @@ export default function StartupPackages() {
             >
               Startup Packages
             </span>
+            <span className="h-px w-9 bg-white/65 sm:w-11" />
           </motion.div>
 
           {/* =================================================
