@@ -539,8 +539,8 @@ export default function WhyTaxIndiaFirm() {
                   />
                 }
                 eyebrow="Step 01"
-                title="Tell Us What Your Business Needs"
-                description="Pick a service or speak directly with a Chartered Accountant. We assess your requirement and explain the exact process, documents needed and timeline, clearly, with no jargon."
+                title="Tell Us What You Need"
+                description="Choose a service or talk to our CA team. We’ll guide you through the process, required documents, and timeline."
               />
 
               <div
@@ -893,8 +893,8 @@ export default function WhyTaxIndiaFirm() {
                   />
                 }
                 eyebrow="Step 02"
-                title="We Handle All Documents & Government Filings"
-                description="From MCA portals to GST dashboard to IP India, our team submits everything on your behalf. You share documents once; we do the rest, end to end."
+                title="We Handle the Paperwork"
+                description="Share your documents once. Our team takes care of all filings and submissions for you."
               />
 
               <div
@@ -1250,8 +1250,8 @@ export default function WhyTaxIndiaFirm() {
                   />
                 }
                 eyebrow="Step 03"
-                title="Receive Your Certificate. Stay Compliant Forever."
-                description="Get your incorporation certificate, GSTIN, FSSAI license or any other outcome directly. We also track your renewal and compliance deadlines so you never miss a date."
+                title="Get Your Certificate & Stay Compliant"
+                description="Receive your certificate or license on time. We also help you stay updated with renewals and compliance deadlines."
               />
 
               <div
@@ -1732,10 +1732,10 @@ export default function WhyTaxIndiaFirm() {
                     lg:text-[40px]
                   "
                 >
-                  Start once.
+                  Get Started.
                   <br />
 
-                  We handle the rest.
+                  We Handle the Rest.
                 </h3>
 
                 <p
@@ -1751,9 +1751,8 @@ export default function WhyTaxIndiaFirm() {
                     sm:text-[13.5px]
                   "
                 >
-                  From document collection and government filing to
-                  final approval and ongoing compliance, our CA team
-                  manages the entire process for you.
+                  Our CA team takes care of documents, filings,
+                  approvals, and compliance from start to finish.
                 </p>
               </div>
 
@@ -1850,24 +1849,6 @@ export default function WhyTaxIndiaFirm() {
                     />
                   </Link>
 
-                  <div
-                    className="
-                      flex
-                      items-center
-                      gap-2
-
-                      text-[10px]
-                      font-medium
-
-                      text-white/60
-                    "
-                  >
-                    <ShieldCheck
-                      size={14}
-                    />
-
-                    End-to-end professional support
-                  </div>
                 </div>
               </div>
             </div>

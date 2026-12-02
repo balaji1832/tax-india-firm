@@ -1,6 +1,9 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
+
+import taxIndiaFirmChennai from "../../public/images/tax-india-firm-chennai-1.png";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
@@ -33,6 +36,16 @@ export default function AboutStory() {
                 manage and grow.
               </span>
             </h2>
+
+            <div className="mt-10 flex justify-center sm:mt-12 lg:mt-14">
+              <Image
+                src={taxIndiaFirmChennai}
+                alt="Tax India Firm Chennai"
+                className="h-auto max-w-full"
+                sizes="200px"
+                style={{ width: "200px", height: "auto" }}
+              />
+            </div>
           </motion.div>
 
           <motion.div

@@ -267,64 +267,10 @@ export default function FinalCtaBanner() {
         />
 
         {/* =====================================================
-            DESKTOP / TABLET BLUE CENTER GLOW
+            BROWSER-SAFE CENTER GLOW
 
-            IMPORTANT:
-            Heavy animated CSS blur can render as a visible blue
-            rectangle / gradient block on some mobile browsers,
-            especially mobile Safari and lower-end Android devices.
-
-            Keep the exact same visual on md+ screens and do not
-            render the GPU-heavy blur below 768px.
-        ===================================================== */}
-
-        <motion.div
-          aria-hidden="true"
-          animate={
-            reduceMotion
-              ? undefined
-              : {
-                  scale: [1, 1.12, 1],
-                  opacity: [0.06, 0.11, 0.06],
-                }
-          }
-          transition={{
-            duration: 8,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-          className="
-            pointer-events-none
-
-            absolute
-            left-1/2
-            top-1/2
-
-            hidden
-            md:block
-
-            h-[320px]
-            w-[500px]
-
-            -translate-x-1/2
-            -translate-y-1/2
-
-            rounded-full
-
-            bg-[#2563EB]
-
-            blur-[120px]
-
-            transform-gpu
-            will-change-transform
-          "
-        />
-
-        {/* =====================================================
-            MOBILE-SAFE SOFT LIGHT
-
-            Uses a normal radial gradient instead of filter: blur,
-            so there is no blue rectangle / gradient rendering bug.
+            A radial gradient avoids the rectangular compositing
+            artifact produced by large CSS blurs on some GPUs.
         ===================================================== */}
 
         <div
@@ -336,11 +282,8 @@ export default function FinalCtaBanner() {
             left-1/2
             top-1/2
 
-            block
-            md:hidden
-
-            h-[300px]
-            w-[min(92vw,420px)]
+            h-[360px]
+            w-[min(92vw,680px)]
 
             -translate-x-1/2
             -translate-y-1/2
@@ -349,7 +292,7 @@ export default function FinalCtaBanner() {
           "
           style={{
             background:
-              "radial-gradient(circle at center, rgba(37,99,235,0.055) 0%, rgba(37,99,235,0.025) 34%, rgba(37,99,235,0) 72%)",
+              "radial-gradient(ellipse at center, rgba(37,99,235,0.075) 0%, rgba(37,99,235,0.035) 38%, rgba(37,99,235,0) 72%)",
           }}
         />
 
@@ -562,7 +505,7 @@ export default function FinalCtaBanner() {
                 "var(--font-body, ui-sans-serif, system-ui, sans-serif)",
             }}
           >
-            Speak directly with our expert , Our Team Handles Everything End to End Support
+            Speak directly with our expert, Our Team Handles Everything End to End
           </motion.p>
 
           {/* =================================================

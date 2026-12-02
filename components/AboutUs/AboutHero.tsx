@@ -235,7 +235,7 @@ export default function AboutHero() {
               "
             >
               <Image
-                src="/images/about-hero.png"
+                src="/images/about-hero-1.png"
                 alt="Tax India Firm professional business support"
                 width={1000}
                 height={1100}

@@ -324,7 +324,7 @@ export default function ContactHero() {
               "
             >
               <Image
-                src="/images/contact-hero.png"
+                src="/images/contact-hero-1.png"
                 alt="Contact Tax India Firm Chennai office consultation"
                 width={1000}
                 height={1200}

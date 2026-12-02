@@ -1077,21 +1077,28 @@ export default function BusinessHero() {
                 variants={headlineReveal}
                 className="mt-5 max-w-[690px] font-heading text-[33px] font-bold leading-[1.09] tracking-[-0.055em] !text-[#10233D] min-[420px]:text-[37px] sm:text-[40px] lg:text-[clamp(40px,3.3vw,48px)]"
               >
-                Helping people to{" "}
-                <span className="inline-block min-w-[4.1em] whitespace-nowrap text-[#1766D6]">
+                <span className="block whitespace-nowrap sm:inline">
+                  Helping people to
+                </span>{" "}
+                <span className="block min-w-[4.1em] whitespace-nowrap text-[#1766D6] sm:inline-block">
                   {reduceMotion ? "Start, Manage & Grow" : typedAction}
                   {!reduceMotion && (
                     <span className="ml-[0.04em] inline-block h-[0.86em] w-[2px] animate-pulse bg-[#1766D6] align-[-0.05em]" />
                   )}
                 </span>{" "}
-                Their business successfully!
+                <span className="block whitespace-nowrap sm:inline">
+                  Their business
+                </span>{" "}
+                <span className="block whitespace-nowrap sm:inline">
+                  successfully!
+                </span>
               </motion.h1>
 
               <motion.p
                 variants={copyReveal}
                 className="mt-5 max-w-[530px] font-body text-[15px] leading-7 !text-[#4D5B6C] sm:text-[16px] lg:text-[18px] lg:leading-8"
               >
-                Expert help at every stage of your business 
+                Expert support at every stage of your business
               </motion.p>
 
               <motion.div variants={copyReveal} className="mt-7">
@@ -1625,7 +1632,7 @@ export default function BusinessHero() {
             initial={reduceMotion ? false : "hidden"}
             whileInView="visible"
             viewport={{ once: true, amount: 0.25, margin: "0px 0px -8% 0px" }}
-            className="mx-auto max-w-[760px] text-center"
+            className="mx-auto max-w-[1100px] text-center"
           >
             <motion.div
               variants={sectionReveal}
@@ -1663,16 +1670,17 @@ export default function BusinessHero() {
                 tracking-[-0.03em]
                 text-[#173A56]
 
-                min-[420px]:text-[31px]
+                min-[490px]:text-[31px]
 
                 sm:text-[36px]
 
                 md:text-[40px]
 
                 lg:text-[44px]
+                lg:whitespace-nowrap
               "
             >
-              Simple, dependable support for your business
+              Simple, Reliable support for your business
             </motion.h2>
 
           </motion.div>
