@@ -1061,7 +1061,7 @@ export default function BusinessHero() {
             variants={introContainer}
             initial={false}
             animate="visible"
-            className="relative w-full overflow-hidden rounded-[26px] border border-[#E9E4DE] bg-[#F7E6D1] text-left shadow-[0_24px_70px_rgba(28,55,83,0.11)] sm:rounded-[30px] sm:bg-[#F5ECE4]"
+            className="relative w-full overflow-hidden rounded-[26px] border border-[#E9E4DE] bg-[#EDF4FE] text-left shadow-[0_24px_70px_rgba(28,55,83,0.11)] sm:rounded-[30px] sm:bg-[#F5ECE4]"
           >
             <PremiumHeroBackdrop />
 
@@ -1117,13 +1117,13 @@ export default function BusinessHero() {
               </motion.div>
             </div>
 
-            <div className="relative h-[min(95vw,440px)] overflow-hidden bg-[#F7E6D1] sm:hidden">
+            <div className="relative h-[min(95vw,440px)] overflow-hidden bg-[#EDF4FE] sm:hidden">
               <Image
-                src="/images/home-hero-blue-ribbon-mobile.webp"
-                alt="Blue folded ribbon with a subtle Chennai architectural illustration"
+                src="/images/homepage-mobile.png"
+                alt="Home page hero Banner"
                 fill
                 sizes="100vw"
-                className="object-contain object-center [mask-image:linear-gradient(to_bottom,transparent,black_18%)]"
+                className="object-cover object-top [mask-image:linear-gradient(to_bottom,transparent,black_18%)]"
               />
             </div>
 
@@ -1755,8 +1755,8 @@ function PremiumHeroBackdrop() {
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden sm:block">
       <Image
-        src="/images/home-hero-blue-ribbon-desktop.webp"
-        alt=""
+        src="/images/hero-banner-desktop.png"
+        alt="Home page hero Banner"
         fill
         sizes="(max-width: 1024px) 100vw, 1400px"
         className="object-cover object-center"
