@@ -1964,7 +1964,7 @@ function FirstChat() {
   return (
     <>
       <ChatMessage sent time="10:15 AM">
-        I need help with business registration.
+        I need help with GST Registration.
       </ChatMessage>
       <div className="relative flex items-start gap-1.5">
         <ChatLogo />
@@ -1989,7 +1989,7 @@ function FirstChat() {
         </div>
       </div>
       <ChatMessage sent time="10:17 AM">
-        Let&apos;s start with Business Registration.
+        Let&apos;s start with GST Registration.
       </ChatMessage>
     </>
   );
