@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useEffect, useState, type ReactNode } from "react";
 
 import {
@@ -11,18 +12,25 @@ import {
 
 import {
   ArrowRight,
+  ArrowLeft,
   BadgeCheck,
+  Building2,
   CalendarCheck2,
   Check,
+  CheckCheck,
   ChevronRight,
   CircleCheck,
   Clock3,
   FileCheck2,
+  FileText,
   Languages,
   MessageSquareText,
+  MoreVertical,
+  Phone,
   ShieldCheck,
   Sparkles,
   UserRoundCheck,
+  Video,
 } from "lucide-react";
 
 /* =========================================================
@@ -569,6 +577,8 @@ export default function WhyTaxIndiaFirm() {
               >
                 <VisualGrid />
 
+                <WhatsAppVisual step={1} />
+
                 {/* decorative rings */}
 
                 <motion.div
@@ -922,6 +932,8 @@ export default function WhyTaxIndiaFirm() {
                 "
               >
                 <VisualGrid />
+
+                <WhatsAppVisual step={2} />
 
                 <motion.div
                   aria-hidden="true"
@@ -1279,6 +1291,8 @@ export default function WhyTaxIndiaFirm() {
                 "
               >
                 <VisualGrid />
+
+                <WhatsAppVisual step={3} />
 
                 <motion.div
                   animate={
@@ -1856,6 +1870,194 @@ export default function WhyTaxIndiaFirm() {
         </div>
       </motion.div>
     </section>
+  );
+}
+
+/* =========================================================
+   WHATSAPP PROCESS VISUALS
+========================================================= */
+
+function ChatLogo() {
+  return (
+    <span className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full border border-black/10 bg-white">
+      <Image
+        src="/icons/taxindia-logo.png"
+        alt=""
+        width={32}
+        height={32}
+        className="h-full w-full object-contain p-1"
+      />
+    </span>
+  );
+}
+
+function ChatMessage({
+  children,
+  time,
+  sent = false,
+  className = "",
+}: {
+  children: ReactNode;
+  time: string;
+  sent?: boolean;
+  className?: string;
+}) {
+  return (
+    <div
+      className={`max-w-[88%] rounded-[11px] px-2.5 py-1.5 text-[9.5px] leading-[1.3] text-[#17212B] shadow-[0_1px_2px_rgba(18,44,34,0.12)] ${
+        sent
+          ? "ml-auto rounded-tr-[3px] bg-[#D9FDD3]"
+          : "rounded-tl-[3px] bg-white"
+      } ${className}`}
+    >
+      {children}
+      <span className="ml-1.5 inline-flex translate-y-[2px] items-center gap-0.5 whitespace-nowrap text-[7.5px] text-[#667781]">
+        {time}
+        {sent && (
+          <CheckCheck
+            size={10}
+            strokeWidth={2.5}
+            className="text-[#53BDEB]"
+          />
+        )}
+      </span>
+    </div>
+  );
+}
+
+function WhatsAppVisual({ step }: { step: 1 | 2 | 3 }) {
+  return (
+    <div className="absolute inset-0 z-50 flex flex-col overflow-hidden bg-[#EFEAE2]">
+      <div className="flex h-[52px] shrink-0 items-center gap-2 bg-gradient-to-r from-[#075E54] to-[#08776A] px-2.5 text-white">
+        <ArrowLeft size={16} aria-hidden="true" />
+        <ChatLogo />
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-[11px] font-semibold">Tax India Firm</p>
+          <p className="text-[8px] text-white/80">Online</p>
+        </div>
+        <Video size={15} fill="currentColor" aria-hidden="true" />
+        <Phone size={14} fill="currentColor" aria-hidden="true" />
+        <MoreVertical size={15} aria-hidden="true" />
+      </div>
+
+      <div className="relative flex flex-1 flex-col justify-between gap-2 overflow-hidden p-2.5">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 opacity-[0.055] [background-image:radial-gradient(circle_at_center,#506A63_1px,transparent_1px)] [background-size:16px_16px]"
+        />
+        {step === 1 && <FirstChat />}
+        {step === 2 && <SecondChat />}
+        {step === 3 && <ThirdChat />}
+      </div>
+    </div>
+  );
+}
+
+function FirstChat() {
+  const services = [
+    [Building2, "Business Registration"],
+    [FileText, "GST Registration"],
+    [FileCheck2, "Income Tax Filing"],
+    [MessageSquareText, "Other Services"],
+  ] as const;
+
+  return (
+    <>
+      <ChatMessage sent time="10:15 AM">
+        I need help with business registration.
+      </ChatMessage>
+      <div className="relative flex items-start gap-1.5">
+        <ChatLogo />
+        <div className="min-w-0 flex-1">
+          <ChatMessage time="10:16 AM" className="max-w-full">
+            <strong>Great! 😊</strong> Choose a service or talk to our CA team.
+          </ChatMessage>
+          <div className="mt-1 rounded-[10px] bg-white p-1.5 shadow-sm">
+            <p className="mb-1 text-[9px] font-bold text-[#17212B]">Our Services</p>
+            <div className="grid grid-cols-2 gap-1">
+              {services.map(([Icon, label]) => (
+                <span
+                  key={label}
+                  className="flex min-h-[30px] items-center gap-1 rounded-[6px] border border-[#BBD5ED] px-1.5 text-[7.5px] font-medium leading-tight text-[#17212B]"
+                >
+                  <Icon size={13} className="shrink-0 text-[#0879C9]" />
+                  {label}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+      <ChatMessage sent time="10:17 AM">
+        Let&apos;s start with Business Registration.
+      </ChatMessage>
+    </>
+  );
+}
+
+function SecondChat() {
+  return (
+    <>
+      <ChatMessage sent time="10:20 AM">Here are my documents.</ChatMessage>
+      <div className="relative flex items-start gap-1.5">
+        <ChatLogo />
+        <ChatMessage time="10:21 AM" className="max-w-[calc(100%-38px)]">
+          <strong>Got it!</strong> We&apos;ll take care of all filings and submissions for you.
+        </ChatMessage>
+      </div>
+      <div className="relative ml-[38px] rounded-[11px] bg-white p-2.5 shadow-sm">
+        <p className="flex items-center gap-1.5 text-[10.5px] font-bold text-[#17212B]">
+          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#1F568C] text-white">
+            <Check size={12} strokeWidth={3} />
+          </span>
+          Filings in Progress...
+        </p>
+        <div className="mt-2 space-y-1">
+          {["Document Verification", "Government Filing", "Confirmation"].map((item) => (
+            <p key={item} className="flex items-center gap-1.5 text-[8.5px] text-[#263238]">
+              <span className="flex h-3.5 w-3.5 items-center justify-center rounded-full bg-[#28B463] text-white">
+                <Check size={9} strokeWidth={3} />
+              </span>
+              {item}
+            </p>
+          ))}
+        </div>
+      </div>
+      <ChatMessage sent time="10:22 AM">Great, thanks!</ChatMessage>
+    </>
+  );
+}
+
+function ThirdChat() {
+  return (
+    <>
+      <ChatMessage sent time="11:15 AM">Great! Here&apos;s my update.</ChatMessage>
+      <div className="relative flex items-start gap-1.5">
+        <ChatLogo />
+        <ChatMessage time="11:16 AM" className="max-w-[calc(100%-38px)]">
+          <strong>Your GST Certificate is ready! 🎉</strong> We&apos;ll keep you updated on renewals.
+        </ChatMessage>
+      </div>
+      <div className="relative ml-[38px] flex items-center rounded-[11px] bg-white p-2.5 shadow-sm">
+        <div className="flex w-[44%] justify-center border-r border-[#D4D8DC] pr-2">
+          <div className="relative flex h-[58px] w-[46px] flex-col items-center justify-center rounded-[6px] border-[2px] border-[#155DA6] bg-[#F3F7FA] text-[#155DA6]">
+            <span className="text-[12px] font-extrabold">GST</span>
+            <span className="mt-1.5 h-0.5 w-7 bg-[#9DA8B1]" />
+            <span className="mt-1 h-0.5 w-7 bg-[#9DA8B1]" />
+            <span className="absolute -bottom-1.5 -right-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-[#2CB34A] text-white">
+              <Check size={13} strokeWidth={3} />
+            </span>
+          </div>
+        </div>
+        <div className="pl-3">
+          <p className="text-[11px] font-bold leading-tight text-[#17212B]">GST<br />Certificate</p>
+          <span className="mt-1.5 inline-flex items-center gap-0.5 rounded-full bg-[#2CB34A] px-1.5 py-0.5 text-[7.5px] font-semibold text-white">
+            <Check size={8} /> Received
+          </span>
+        </div>
+      </div>
+      <ChatMessage sent time="11:17 AM">Thank you! 😊</ChatMessage>
+    </>
   );
 }
 
