@@ -63,16 +63,17 @@ jobs:
           chmod 600 ~/.ssh/deploy_key
           chmod 600 ~/.ssh/known_hosts
 
-      - name: Deploy to Enhance server
+      - name: Deploy and restart Enhance worker
         env:
           SSH_HOST: ${{ secrets.SSH_HOST }}
           SSH_PORT: ${{ secrets.SSH_PORT }}
           SSH_USER: ${{ secrets.SSH_USER }}
         run: |
-          ssh \
+          ssh -T \
             -i ~/.ssh/deploy_key \
             -p "$SSH_PORT" \
             -o BatchMode=yes \
+            -o IdentitiesOnly=yes \
             -o StrictHostKeyChecking=yes \
             -o HostKeyAlgorithms=ssh-ed25519 \
             "$SSH_USER@$SSH_HOST" '
@@ -80,10 +81,58 @@ jobs:
               umask 077
 
               base="$HOME/taxindia-live"
+              envfile="$HOME/tax-india-firm/.env.local"
 
-              test -f "$HOME/tax-india-firm/.env.local"
+              test -r "$envfile"
+              test -L "$base/current"
 
               mkdir -p "$base/releases"
+
+              old=$(readlink -f "$base/current")
+
+              workers_in() {
+                for pid in $(ps -u "$(id -un)" -o pid=); do
+                  cwd=$(readlink -f "/proc/$pid/cwd" 2>/dev/null || true)
+
+                  if [ "$cwd" = "$1" ] &&
+                    ps -ww -p "$pid" -o args= 2>/dev/null |
+                    grep -q "^next-server"; then
+                    printf "%s\n" "$pid"
+                  fi
+                done
+                return 0
+              }
+
+              switch_to() {
+                ln -s "$1" "$base/.current.$$.tmp"
+                mv -Tf "$base/.current.$$.tmp" "$base/current"
+              }
+
+              wait_ready() {
+                for attempt in $(seq 1 30); do
+                  if [ -n "$(workers_in "$1")" ] &&
+                    curl -fsS --max-time 5 \
+                    -o /dev/null http://127.0.0.1:3000/; then
+                    return 0
+                  fi
+
+                  sleep 2
+                done
+
+                return 1
+              }
+
+              set -- $(workers_in "$old")
+
+              if [ "$#" -ne 1 ]; then
+                echo "Could not identify exactly one production worker."
+                exit 1
+              fi
+
+              old_pid="$1"
+
+              echo "Previous release: $old"
+              echo "Previous worker PID: $old_pid"
 
               release=$(mktemp -d "$base/releases/release.XXXXXXXX")
 
@@ -91,11 +140,38 @@ jobs:
 
               test -f "$release/server.js"
               test -d "$release/.next/static"
+              test -d "$release/node_modules"
+              test -d "$release/public"
 
-              ln -s "$HOME/tax-india-firm/.env.local" "$release/.env.local"
+              ln -s "$envfile" "$release/.env.local"
 
-              ln -s "$release" "$release.next"
-              mv -Tf "$release.next" "$base/current"
+              echo "New production files extracted."
 
-              echo "Production files deployed successfully!"
+              switch_to "$release"
+
+              echo "Restarting Next.js worker..."
+
+              if kill -TERM "$old_pid" && wait_ready "$release"; then
+                echo "New worker is running successfully."
+                echo "HTTP health check passed."
+                echo "Current release: $release"
+                echo "New worker PID: $(workers_in "$release")"
+                echo "Automatic deployment successful!"
+              else
+                echo "New release failed. Rolling back..."
+
+                switch_to "$old"
+
+                for pid in $(workers_in "$release"); do
+                  kill -TERM "$pid" || true
+                done
+
+                if wait_ready "$old"; then
+                  echo "Previous release restored successfully."
+                else
+                  echo "Rollback health check failed. Check Enhance logs."
+                fi
+
+                exit 1
+              fi
             ' < deployment.tar.gz
