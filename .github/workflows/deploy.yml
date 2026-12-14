@@ -10,6 +10,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: tax-india-firm-production
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-24.04
@@ -46,3 +50,52 @@ jobs:
           name: tax-india-firm-production
           path: deployment.tar.gz
           retention-days: 3
+
+      - name: Configure SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/deploy_key
+          printf '%s\n' "$SSH_KNOWN_HOSTS" | tr -d '\r' > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/known_hosts
+
+      - name: Deploy to Enhance server
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_PORT: ${{ secrets.SSH_PORT }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+        run: |
+          ssh \
+            -i ~/.ssh/deploy_key \
+            -p "$SSH_PORT" \
+            -o BatchMode=yes \
+            -o StrictHostKeyChecking=yes \
+            -o HostKeyAlgorithms=ssh-ed25519 \
+            "$SSH_USER@$SSH_HOST" '
+              set -eu
+              umask 077
+
+              base="$HOME/taxindia-live"
+
+              test -f "$HOME/tax-india-firm/.env.local"
+
+              mkdir -p "$base/releases"
+
+              release=$(mktemp -d "$base/releases/release.XXXXXXXX")
+
+              tar -xzf - -C "$release"
+
+              test -f "$release/server.js"
+              test -d "$release/.next/static"
+
+              ln -s "$HOME/tax-india-firm/.env.local" "$release/.env.local"
+
+              ln -s "$release" "$release.next"
+              mv -Tf "$release.next" "$base/current"
+
+              echo "Production files deployed successfully!"
+            ' < deployment.tar.gz
