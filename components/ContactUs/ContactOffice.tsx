@@ -206,7 +206,7 @@ export default function ContactOffice() {
               lg:!text-[52px]
             "
           >
-            Tell us your business needs or visit our Chennai office.
+            Tell us your business needs or visit our Chennai office
           </motion.h2>
 
           {/* <motion.p
